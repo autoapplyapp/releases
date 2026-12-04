@@ -2,7 +2,7 @@
   "_doc": "Tout ce qui depend du HTML d'Indeed. Quand Indeed change son interface, c'est ce fichier qu'on corrige, pas le code. Chaque libelle ci-dessous a ete releve sur le vrai site.",
   "platform": "indeed",
   "display_name": "Indeed",
-  "version": 1,
+  "version": 2,
 
   "urls": {
     "home": "https://{domain}/",
@@ -20,6 +20,13 @@
       "max_age_days": "fromage"
     },
     "page_size": 10,
+
+    "sort": {
+      "_note": "Indeed trie par pertinence quand l'URL ne demande rien (le 'Trier par : pertinence' de la page) ; sort=date demande les plus recentes d'abord. La pertinence n'a pas de valeur : on n'envoie alors aucun parametre. Si Indeed change ce parametre, c'est ici qu'on le corrige.",
+      "param": "sort",
+      "values": { "date": "date", "relevance": null }
+    },
+
     "apply_only_params": { "iafilter": "1" },
     "_apply_only_note": "Filtre 'candidature simplifiee'. L'ancien code sc=0kf:attr(DSQF7) etait perime depuis le 2026-09-10 (il vidait toute la recherche) ; Indeed passe maintenant par iafilter=1, releve le 2026-11-09. Il n'est plus dans 'sc', donc il se combine avec les filtres ci-dessous.",
 
